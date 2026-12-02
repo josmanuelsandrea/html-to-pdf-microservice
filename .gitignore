@@ -1,2 +1,5 @@
 .venv
 /__pycache__
+# Salida de tests/regression.py (PDFs generados localmente)
+tests/output/
+__pycache__/

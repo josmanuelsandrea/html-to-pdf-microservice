@@ -1,0 +1,21 @@
+{
+  "Data": {
+    "Chassis": "",
+    "Customer": "",
+    "CustomerAddress": "",
+    "CustomerPhone": "",
+    "CustomerIdRuc": "",
+    "Model": "",
+    "Plate": "",
+    "Date": "2026-11-30",
+    "WorkOrderId": "1",
+    "Kilometers": "0",
+    "Guarantee": false,
+    "Description": "",
+    "LaborCost": "0.00",
+    "PartsCost": "0.00",
+    "TotalCost": "0.00",
+    "SpareList": [],
+    "Signature": null
+  }
+}

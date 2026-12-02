@@ -1,0 +1,43 @@
+{
+  "Data": {
+    "Chassis": "TESTVIN0000000000",
+    "Customer": "Transportes O'Brien & Hijos",
+    "CustomerAddress": "Av. Ejemplo 123, Cuenca",
+    "CustomerPhone": "0999999999",
+    "CustomerIdRuc": "0190000000001",
+    "Model": "k460",
+    "Plate": "AAA-0000",
+    "Date": "2026-11-30",
+    "WorkOrderId": "9001",
+    "Kilometers": "120000",
+    "Guarantee": true,
+    "Description": "Cliente reporta anomalía de motor. \"Alternador no carga\" en el panel.\n\nCambio de tensor banda, \"cliente trae tensor alterno\"\nPresión < 2 bar & temperatura > 90°C",
+    "LaborCost": "1234.50",
+    "PartsCost": "0.00",
+    "TotalCost": "1234.50",
+    "SpareList": [
+      {
+        "Code": "329346",
+        "Description": "LAINA DEL FRONTAL SC124>11/07",
+        "Quantity": "2",
+        "UnitPrice": "12.30",
+        "Subtotal": "24.60"
+      },
+      {
+        "Code": "1001",
+        "Description": "ZAPATAS POSTERIORES 10\"",
+        "Quantity": "1",
+        "UnitPrice": "80.00",
+        "Subtotal": "80.00"
+      },
+      {
+        "Code": "1002",
+        "Description": "ANILLO\"O\"",
+        "Quantity": "4",
+        "UnitPrice": "1.25",
+        "Subtotal": "5.00"
+      }
+    ],
+    "Signature": null
+  }
+}

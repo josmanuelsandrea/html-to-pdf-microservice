@@ -2,13 +2,14 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from weasyprint import HTML as WHTML
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 from io import BytesIO
 import os
 
 # Helpers
 from tools.image_rendering_tools import image_path_for_preview, image_path_for_pdf
 from tools.data import preprocess_payload, sample_data, add_print_timestamp
+from tools.safe_fetcher import make_safe_url_fetcher
 
 app = FastAPI()
 
@@ -18,7 +19,30 @@ TEMPLATES_DIR = os.path.join(THIS_FOLDER, "templates")
 MEDIA_DIR = os.path.join(THIS_FOLDER, "media")
 
 # Jinja
-env = Environment(loader=FileSystemLoader(TEMPLATES_DIR))
+# autoescape: todo {{ valor }} se inserta como TEXTO (escapa < > & " '). Los datos vienen de lo que escriben los
+# usuarios (descripción, cliente, repuestos, firma) y no deben poder inyectar HTML en el PDF.
+# La única excepción intencional son los <br> de los saltos de línea, que se generan en preprocess_payload
+# DESPUÉS de escapar el texto (ver tools/data.py).
+env = Environment(
+    loader=FileSystemLoader(TEMPLATES_DIR),
+    autoescape=select_autoescape(["html", "htm", "xml"]),
+)
+
+# WeasyPrint solo puede cargar recursos de media/ (el logo) y data: (la firma). Ver tools/safe_fetcher.py
+pdf_url_fetcher = make_safe_url_fetcher(MEDIA_DIR)
+
+
+def render_html(template_data: dict) -> str:
+    """Renderiza la plantilla de la orden de trabajo (los datos ya deben venir preprocesados)."""
+    return env.get_template("example.review.html").render(template_data)
+
+
+def html_to_pdf(html_content: str) -> bytes:
+    """Convierte el HTML en PDF con el fetcher restringido."""
+    pdf_stream = BytesIO()
+    WHTML(string=html_content, base_url=THIS_FOLDER, url_fetcher=pdf_url_fetcher).write_pdf(pdf_stream)
+    return pdf_stream.getvalue()
+
 
 # Static para preview en navegador
 app.mount("/static", StaticFiles(directory=MEDIA_DIR), name="static")
@@ -66,15 +90,9 @@ async def generate_pdf(request: Request):
     # logo por filesystem (más robusto para PDF)
     template_data["ImagePath"] = image_path_for_pdf(base_folder=THIS_FOLDER)
 
-    # render HTML
-    template = env.get_template("example.review.html")
-    html_content = template.render(template_data)
-
-    # PDF
-    pdf_stream = BytesIO()
-    # base_url a la carpeta del proyecto para permitir recursos relativos si los usas
-    WHTML(string=html_content, base_url=THIS_FOLDER).write_pdf(pdf_stream)
-    pdf_stream.seek(0)
+    # render HTML + PDF (con el fetcher restringido)
+    html_content = render_html(template_data)
+    pdf_stream = BytesIO(html_to_pdf(html_content))
 
     return StreamingResponse(
         pdf_stream,

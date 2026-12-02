@@ -1,0 +1,29 @@
+{
+  "Data": {
+    "Chassis": "TESTVIN0000000000",
+    "Customer": "CLIENTE DE PRUEBA S.A.",
+    "CustomerAddress": "Av. Ejemplo 123, Cuenca",
+    "CustomerPhone": "0999999999",
+    "CustomerIdRuc": "0190000000001",
+    "Model": "k460",
+    "Plate": "AAA-0000",
+    "Date": "2026-11-30",
+    "WorkOrderId": "9002",
+    "Kilometers": "45000",
+    "Guarantee": false,
+    "Description": "Mantenimiento preventivo",
+    "LaborCost": "50.00",
+    "PartsCost": "20.00",
+    "TotalCost": "70.00",
+    "SpareList": [
+      {
+        "Code": "2001",
+        "Description": "Filtro de aire",
+        "Quantity": "1",
+        "UnitPrice": "20.00",
+        "Subtotal": "20.00"
+      }
+    ],
+    "Signature": "iVBORw0KGgoAAAANSUhEUgAAACgAAAAMCAIAAACfoWgaAAAAGklEQVR4nGPYMkCAYdTiUYtHLR61eNRiYgEAEPT0rnLlzc4AAAAASUVORK5CYII="
+  }
+}
