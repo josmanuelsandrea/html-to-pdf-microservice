@@ -3,3 +3,6 @@
 # Salida de tests/regression.py (PDFs generados localmente)
 tests/output/
 __pycache__/
+
+# Entorno virtual del VPS (no se usa: el servicio corre con el Python del sistema, ver pendiente 014)
+venv/
